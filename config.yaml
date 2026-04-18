@@ -1,0 +1,56 @@
+nas_report_dir: /mnt/nas/paper-digest
+queue_db: queue.db
+queue_expire_days: 180
+
+arxiv:
+  enabled: true
+  categories: [cs.LG, cs.DC, cs.PF, cs.CL, cs.AR]
+  # All candidate abstracts are later scored by Claude; broad keywords used to cast a wide net.
+  keywords:
+    # LLM inference
+    - "LLM inference"
+    - "speculative decoding"
+    - "kv cache"
+    - "paged attention"
+    - "continuous batching"
+    - "flash attention"
+    - "quantization"
+    # Distributed / serving
+    - "tensor parallel"
+    - "pipeline parallel"
+    - "expert parallel"
+    - "disaggregated"
+    - "offloading"
+    - "ZeRO"
+    - "FSDP"
+    - "mixture of experts"
+    # Model compression
+    - "pruning"
+    - "distillation"
+    - "sparsity"
+    - "LoRA"
+    # GPU utilization / scheduling
+    - "GPU utilization"
+    - "GPU scheduling"
+    - "multi-tenant"
+    - "MIG"
+    - "MPS"
+    - "kernel fusion"
+  max_results_per_request: 100
+  request_interval_sec: 3.5
+  lookback_hours: 36        # safety margin: cover weekends / late submits
+
+hf_papers:
+  enabled: true
+  user_agent: "paper-digest/0.1 (+personal-use)"
+
+claude:
+  cli_path: /home/sund4y/.local/bin/claude
+  allowed_tools: "Read,Write,Glob"
+  permission_mode: dontAsk
+  scoring_timeout_sec: 600
+  detail_timeout_sec: 600
+  max_budget_usd: null
+
+pdf:
+  max_text_chars: 20000

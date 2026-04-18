@@ -1,0 +1,1781 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/XB8COl8ancrS2IHOtYwWXYOhDxY</id>
+  <title>arXiv Query: search_query=cat:cs.LG AND all:"speculative decoding"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-04-18T00:18:31Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.LG+AND+all:%22speculative+decoding%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>235</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2604.14626v1</id>
+    <title>ELMoE-3D: Leveraging Intrinsic Elasticity of MoE for Hybrid-Bonding-Enabled Self-Speculative Decoding in On-Premises Serving</title>
+    <updated>2026-04-16T05:12:51Z</updated>
+    <link href="https://arxiv.org/abs/2604.14626v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.14626v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mixture-of-Experts (MoE) models have become the dominant architecture for large-scale language models, yet on-premises serving remains fundamentally memory-bound as batching turns sparse per-token compute into dense memory activation. Memory-centric architectures (PIM, NMP) improve bandwidth but leave compute underutilized under MoE's low arithmetic intensity at high batch sizes. Speculative decoding (SD) trades idle compute for fewer target invocations, yet verification must load experts even for rejected tokens, severely limiting its benefit in MoE especially at low batch sizes. We propose ELMoE-3D, a hybrid-bonding (HB)-based HW-SW co-designed framework that unifies cache-based acceleration and speculative decoding to offer overall speedup across batch sizes. We identify two intrinsic elasticity axes of MoE-expert and bit-and jointly scale them to construct Elastic Self-Speculative Decoding (Elastic-SD), which serves as both an expert cache and a strongly aligned self-draft model accelerated by high HB bandwidth. Our LSB-augmented bit-sliced architecture exploits inherent redundancy in bit-slice representations to natively support bit-nested execution. On our 3D-stacked hardware, ELMoE-3D achieves an average $6.6\times$ speedup and $4.4\times$ energy efficiency gain over naive MoE serving on xPU across batch sizes 1-16, and delivers $2.2\times$ speedup and $1.4\times$ energy efficiency gain over the best-performing prior accelerator baseline.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-16T05:12:51Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yuseon Choi</name>
+    </author>
+    <author>
+      <name>Jingu Lee</name>
+    </author>
+    <author>
+      <name>Jungjun Oh</name>
+    </author>
+    <author>
+      <name>Sunjoo Whang</name>
+    </author>
+    <author>
+      <name>Byeongcheol Kim</name>
+    </author>
+    <author>
+      <name>Minsung Kim</name>
+    </author>
+    <author>
+      <name>Hoi-Jun Yoo</name>
+    </author>
+    <author>
+      <name>Sangjin Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.14612v1</id>
+    <title>ConfLayers: Adaptive Confidence-based Layer Skipping for Self-Speculative Decoding</title>
+    <updated>2026-04-16T04:39:30Z</updated>
+    <link href="https://arxiv.org/abs/2604.14612v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.14612v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Self-speculative decoding is an inference technique for large language models designed to speed up generation without sacrificing output quality. It combines fast, approximate decoding using a compact version of the model as a draft model with selective re-evaluation by the full target model. Some existing methods form the draft model by dynamically learning which layers to skip during inference, effectively creating a smaller subnetwork to speed up computation. However, using heuristic-based approaches to select layers to skip can often be simpler and more effective. In this paper, we propose ConfLayers, a dynamic plug-and-play approach to forming the draft model in self-speculative decoding via confidence-based intermediate layer skipping. The process iteratively computes confidence scores for all layers, selects layers to skip based on an adaptive threshold, evaluates the performance of the resulting set, and updates the best selection until no further improvement is achieved or a maximum number of iterations is reached. This framework avoids the overhead and complexity of training a layer skipping policy and can provide more consistent speed-quality trade-offs while preserving the adaptivity of the draft model to diverse tasks and datasets. The performance evaluation of ConfLayers across different models and datasets shows that our novel approach offers up to 1.4x speedup over vanilla LLM generation.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-16T04:39:30Z</published>
+    <arxiv:comment>13 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Walaa Amer</name>
+    </author>
+    <author>
+      <name>Uday das</name>
+    </author>
+    <author>
+      <name>Fadi Kurdahi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.13634v1</id>
+    <title>Calibrated Speculative Decoding: Frequency-Guided Candidate Selection for Efficient Inference</title>
+    <updated>2026-04-15T09:01:54Z</updated>
+    <link href="https://arxiv.org/abs/2604.13634v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.13634v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Speculative decoding accelerates autoregressive generation by letting draft tokens bypass full verification, but conventional frameworks suffer from frequent false rejections, particularly when draft models produce semantically correct but lexically divergent outputs. In this paper, we present Calibrated Speculative Decoding (CSD), a training-free framework that recovers valid tokens discarded by standard verification. Guided by the principle of "Frequency-Guided Candidate Selection and Probability-Guarded Acceptance," CSD incorporates two lightweight modules: Online Correction Memory, which aggregates historical rejections to propose recurring divergence patterns as rescue candidates, and Semantic Consistency Gating, which verifies candidate admissibility using probability ratios instead of exact token matching. Our evaluation across diverse large language models demonstrates that CSD outperforms existing methods, achieving a peak throughput speedup of 2.33x. CSD preserves model accuracy across all tasks while further boosting performance on complex reasoning datasets. These results establish CSD as a highly effective, lightweight solution for practical LLM deployments.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-15T09:01:54Z</published>
+    <arxiv:comment>ACL 2026 Main Conference</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xuwen Zhou</name>
+    </author>
+    <author>
+      <name>Fangxin Liu</name>
+    </author>
+    <author>
+      <name>Chao Wang</name>
+    </author>
+    <author>
+      <name>Xiao Zheng</name>
+    </author>
+    <author>
+      <name>Hao Zheng</name>
+    </author>
+    <author>
+      <name>Min He</name>
+    </author>
+    <author>
+      <name>Li Jiang</name>
+    </author>
+    <author>
+      <name>Haibing Guan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.12374v1</id>
+    <title>Nemotron 3 Super: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning</title>
+    <updated>2026-04-14T07:02:32Z</updated>
+    <link href="https://arxiv.org/abs/2604.12374v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.12374v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We describe the pre-training, post-training, and quantization of Nemotron 3 Super, a 120 billion (active 12 billion) parameter hybrid Mamba-Attention Mixture-of-Experts model. Nemotron 3 Super is the first model in the Nemotron 3 family to 1) be pre-trained in NVFP4, 2) leverage LatentMoE, a new Mixture-of-Experts architecture that optimizes for both accuracy per FLOP and accuracy per parameter, and 3) include MTP layers for inference acceleration through native speculative decoding. We pre-trained Nemotron 3 Super on 25 trillion tokens followed by post-training using supervised fine tuning (SFT) and reinforcement learning (RL). The final model supports up to 1M context length and achieves comparable accuracy on common benchmarks, while also achieving up to 2.2x and 7.5x higher inference throughput compared to GPT-OSS-120B and Qwen3.5-122B, respectively. Nemotron 3 Super datasets, along with the base, post-trained, and quantized checkpoints, are open-sourced on HuggingFace.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-14T07:02:32Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name> NVIDIA</name>
+    </author>
+    <author>
+      <name> :</name>
+    </author>
+    <author>
+      <name>Aakshita Chandiramani</name>
+    </author>
+    <author>
+      <name>Aaron Blakeman</name>
+    </author>
+    <author>
+      <name>Abdullahi Olaoye</name>
+    </author>
+    <author>
+      <name>Abhibha Gupta</name>
+    </author>
+    <author>
+      <name>Abhilash Somasamudramath</name>
+    </author>
+    <author>
+      <name>Abhinav Khattar</name>
+    </author>
+    <author>
+      <name>Adeola Adesoba</name>
+    </author>
+    <author>
+      <name>Adi Renduchintala</name>
+    </author>
+    <author>
+      <name>Adil Asif</name>
+    </author>
+    <author>
+      <name>Aditya Agrawal</name>
+    </author>
+    <author>
+      <name>Aditya Vavre</name>
+    </author>
+    <author>
+      <name>Ahmad Kiswani</name>
+    </author>
+    <author>
+      <name>Aishwarya Padmakumar</name>
+    </author>
+    <author>
+      <name>Ajay Hotchandani</name>
+    </author>
+    <author>
+      <name>Akanksha Shukla</name>
+    </author>
+    <author>
+      <name>Akhiad Bercovich</name>
+    </author>
+    <author>
+      <name>Aleksander Ficek</name>
+    </author>
+    <author>
+      <name>Aleksandr Shaposhnikov</name>
+    </author>
+    <author>
+      <name>Alex Gronskiy</name>
+    </author>
+    <author>
+      <name>Alex Kondratenko</name>
+    </author>
+    <author>
+      <name>Alex Neefus</name>
+    </author>
+    <author>
+      <name>Alex Steiner</name>
+    </author>
+    <author>
+      <name>Alex Yang</name>
+    </author>
+    <author>
+      <name>Alexander Bukharin</name>
+    </author>
+    <author>
+      <name>Alexander Young</name>
+    </author>
+    <author>
+      <name>Ali Hatamizadeh</name>
+    </author>
+    <author>
+      <name>Ali Taghibakhshi</name>
+    </author>
+    <author>
+      <name>Alina Galiautdinova</name>
+    </author>
+    <author>
+      <name>Alisa Liu</name>
+    </author>
+    <author>
+      <name>Alok Kumar</name>
+    </author>
+    <author>
+      <name>Ameya Sunil Mahabaleshwarkar</name>
+    </author>
+    <author>
+      <name>Amir Klein</name>
+    </author>
+    <author>
+      <name>Amit Zuker</name>
+    </author>
+    <author>
+      <name>Amnon Geifman</name>
+    </author>
+    <author>
+      <name>Anahita Bhiwandiwalla</name>
+    </author>
+    <author>
+      <name>Ananth Subramaniam</name>
+    </author>
+    <author>
+      <name>Andrew Tao</name>
+    </author>
+    <author>
+      <name>Anjaney Shrivastava</name>
+    </author>
+    <author>
+      <name>Anjulie Agrusa</name>
+    </author>
+    <author>
+      <name>Ankur Srivastava</name>
+    </author>
+    <author>
+      <name>Ankur Verma</name>
+    </author>
+    <author>
+      <name>Ann Guan</name>
+    </author>
+    <author>
+      <name>Anna Shors</name>
+    </author>
+    <author>
+      <name>Annamalai Chockalingam</name>
+    </author>
+    <author>
+      <name>Anubhav Mandarwal</name>
+    </author>
+    <author>
+      <name>Aparnaa Ramani</name>
+    </author>
+    <author>
+      <name>Arham Mehta</name>
+    </author>
+    <author>
+      <name>Arti Jain</name>
+    </author>
+    <author>
+      <name>Arun Venkatesan</name>
+    </author>
+    <author>
+      <name>Asha Anoosheh</name>
+    </author>
+    <author>
+      <name>Ashwath Aithal</name>
+    </author>
+    <author>
+      <name>Ashwin Poojary</name>
+    </author>
+    <author>
+      <name>Asif Ahamed</name>
+    </author>
+    <author>
+      <name>Asit Mishra</name>
+    </author>
+    <author>
+      <name>Asli Sabanci Demiroz</name>
+    </author>
+    <author>
+      <name>Asma Kuriparambil Thekkumpate</name>
+    </author>
+    <author>
+      <name>Atefeh Sohrabizadeh</name>
+    </author>
+    <author>
+      <name>Avinash Kaur</name>
+    </author>
+    <author>
+      <name>Ayush Dattagupta</name>
+    </author>
+    <author>
+      <name>Barath Subramaniam Anandan</name>
+    </author>
+    <author>
+      <name>Bardiya Sadeghi</name>
+    </author>
+    <author>
+      <name>Barnaby Simkin</name>
+    </author>
+    <author>
+      <name>Ben Lanir</name>
+    </author>
+    <author>
+      <name>Benedikt Schifferer</name>
+    </author>
+    <author>
+      <name>Benjamin Chislett</name>
+    </author>
+    <author>
+      <name>Besmira Nushi</name>
+    </author>
+    <author>
+      <name>Bilal Kartal</name>
+    </author>
+    <author>
+      <name>Bill Thiede</name>
+    </author>
+    <author>
+      <name>Bita Darvish Rouhani</name>
+    </author>
+    <author>
+      <name>Bobby Chen</name>
+    </author>
+    <author>
+      <name>Boris Ginsburg</name>
+    </author>
+    <author>
+      <name>Brandon Norick</name>
+    </author>
+    <author>
+      <name>Branislav Kisacanin</name>
+    </author>
+    <author>
+      <name>Brian Yu</name>
+    </author>
+    <author>
+      <name>Bryan Catanzaro</name>
+    </author>
+    <author>
+      <name>Buvaneswari Mani</name>
+    </author>
+    <author>
+      <name>Carlo del Mundo</name>
+    </author>
+    <author>
+      <name>Chankyu Lee</name>
+    </author>
+    <author>
+      <name>Chanran Kim</name>
+    </author>
+    <author>
+      <name>Chantal Hwang</name>
+    </author>
+    <author>
+      <name>Chao Ni</name>
+    </author>
+    <author>
+      <name>Charles Wang</name>
+    </author>
+    <author>
+      <name>Charlie Truong</name>
+    </author>
+    <author>
+      <name>Cheng-Ping Hsieh</name>
+    </author>
+    <author>
+      <name>Chenhan Yu</name>
+    </author>
+    <author>
+      <name>Chenjie Luo</name>
+    </author>
+    <author>
+      <name>Cherie Wang</name>
+    </author>
+    <author>
+      <name>Chetan Mungekar</name>
+    </author>
+    <author>
+      <name>Chintan Patel</name>
+    </author>
+    <author>
+      <name>Chris Alexiuk</name>
+    </author>
+    <author>
+      <name>Chris Holguin</name>
+    </author>
+    <author>
+      <name>Chris Wing</name>
+    </author>
+    <author>
+      <name>Christian Munley</name>
+    </author>
+    <author>
+      <name>Christopher Parisien</name>
+    </author>
+    <author>
+      <name>Chuck Desai</name>
+    </author>
+    <author>
+      <name>Chunyang Sheng</name>
+    </author>
+    <author>
+      <name>Collin Neale</name>
+    </author>
+    <author>
+      <name>Cyril Meurillon</name>
+    </author>
+    <author>
+      <name>Dakshi Kumar</name>
+    </author>
+    <author>
+      <name>Dan Gil</name>
+    </author>
+    <author>
+      <name>Dan Su</name>
+    </author>
+    <author>
+      <name>Dane Corneil</name>
+    </author>
+    <author>
+      <name>Daniel Afrimi</name>
+    </author>
+    <author>
+      <name>Daniel Burkhardt Eliuth Triana</name>
+    </author>
+    <author>
+      <name>Daniel Egert</name>
+    </author>
+    <author>
+      <name>Daniel Fatade</name>
+    </author>
+    <author>
+      <name>Daniel Lo</name>
+    </author>
+    <author>
+      <name>Daniel Rohrer</name>
+    </author>
+    <author>
+      <name>Daniel Serebrenik</name>
+    </author>
+    <author>
+      <name>Daniil Sorokin</name>
+    </author>
+    <author>
+      <name>Daria Gitman</name>
+    </author>
+    <author>
+      <name>Daria Levy</name>
+    </author>
+    <author>
+      <name>Darko Stosic</name>
+    </author>
+    <author>
+      <name>David Edelsohn</name>
+    </author>
+    <author>
+      <name>David Messina</name>
+    </author>
+    <author>
+      <name>David Mosallanezhad</name>
+    </author>
+    <author>
+      <name>David Tamok</name>
+    </author>
+    <author>
+      <name>Deena Donia</name>
+    </author>
+    <author>
+      <name>Deepak Narayanan</name>
+    </author>
+    <author>
+      <name>Devin O'Kelly</name>
+    </author>
+    <author>
+      <name>Dheeraj Peri</name>
+    </author>
+    <author>
+      <name>Dhruv Nathawani</name>
+    </author>
+    <author>
+      <name>Di Wu</name>
+    </author>
+    <author>
+      <name>Dima Rekesh</name>
+    </author>
+    <author>
+      <name>Dina Yared</name>
+    </author>
+    <author>
+      <name>Divyanshu Kakwani</name>
+    </author>
+    <author>
+      <name>Dmitry Konyagin Brandon Tuttle</name>
+    </author>
+    <author>
+      <name>Dong Ahn</name>
+    </author>
+    <author>
+      <name>Dongfu Jiang</name>
+    </author>
+    <author>
+      <name>Dorrin Poorkay</name>
+    </author>
+    <author>
+      <name>Douglas O'Flaherty</name>
+    </author>
+    <author>
+      <name>Duncan Riach</name>
+    </author>
+    <author>
+      <name>Dusan Stosic</name>
+    </author>
+    <author>
+      <name>Dustin Van Stee</name>
+    </author>
+    <author>
+      <name>Edgar Minasyan</name>
+    </author>
+    <author>
+      <name>Edward Lin</name>
+    </author>
+    <author>
+      <name>Eileen Peters Long</name>
+    </author>
+    <author>
+      <name>Elad Segal</name>
+    </author>
+    <author>
+      <name>Elena Lantz</name>
+    </author>
+    <author>
+      <name>Elena Lewis</name>
+    </author>
+    <author>
+      <name>Ellie Evans</name>
+    </author>
+    <author>
+      <name>Elliott Ning</name>
+    </author>
+    <author>
+      <name>Eric Chung</name>
+    </author>
+    <author>
+      <name>Eric Harper</name>
+    </author>
+    <author>
+      <name>Eric Pham-Hung</name>
+    </author>
+    <author>
+      <name>Eric W. Tramel</name>
+    </author>
+    <author>
+      <name>Erick Galinkin</name>
+    </author>
+    <author>
+      <name>Erik Pounds</name>
+    </author>
+    <author>
+      <name>Esti Etrog</name>
+    </author>
+    <author>
+      <name>Evan Briones</name>
+    </author>
+    <author>
+      <name>Evan Wu</name>
+    </author>
+    <author>
+      <name>Evelina Bakhturina</name>
+    </author>
+    <author>
+      <name>Evgeny Tsykunov</name>
+    </author>
+    <author>
+      <name>Ewa Dobrowolska</name>
+    </author>
+    <author>
+      <name>Farshad Saberi Movahed</name>
+    </author>
+    <author>
+      <name>Farzan Memarian</name>
+    </author>
+    <author>
+      <name>Fay Wang</name>
+    </author>
+    <author>
+      <name>Fei Jia</name>
+    </author>
+    <author>
+      <name>Felipe Soares</name>
+    </author>
+    <author>
+      <name>Felipe Vieira Frujeri</name>
+    </author>
+    <author>
+      <name>Feng Chen</name>
+    </author>
+    <author>
+      <name>Fengguang Lin</name>
+    </author>
+    <author>
+      <name>Ferenc Galko</name>
+    </author>
+    <author>
+      <name>Fortuna Zhang</name>
+    </author>
+    <author>
+      <name>Frankie Siino</name>
+    </author>
+    <author>
+      <name>Frida Hou</name>
+    </author>
+    <author>
+      <name>Gantavya Bhatt</name>
+    </author>
+    <author>
+      <name>Gargi Prasad</name>
+    </author>
+    <author>
+      <name>Geethapriya Venkataramani</name>
+    </author>
+    <author>
+      <name>Geetika Gupta</name>
+    </author>
+    <author>
+      <name>George Armstrong</name>
+    </author>
+    <author>
+      <name>Gerald Shen</name>
+    </author>
+    <author>
+      <name>Giulio Borghesi</name>
+    </author>
+    <author>
+      <name>Gordana Neskovic</name>
+    </author>
+    <author>
+      <name>Gorkem Batmaz</name>
+    </author>
+    <author>
+      <name>Grace Lam</name>
+    </author>
+    <author>
+      <name>Grace Wu</name>
+    </author>
+    <author>
+      <name>Greg Pauloski</name>
+    </author>
+    <author>
+      <name>Greyson Davis</name>
+    </author>
+    <author>
+      <name>Grigor Nalbandyan</name>
+    </author>
+    <author>
+      <name>Guoming Zhang</name>
+    </author>
+    <author>
+      <name>Guy Farber</name>
+    </author>
+    <author>
+      <name>Guyue Huang</name>
+    </author>
+    <author>
+      <name>Haifeng Qian</name>
+    </author>
+    <author>
+      <name>Haran Kumar Shiv Kumar</name>
+    </author>
+    <author>
+      <name>Harry Kim</name>
+    </author>
+    <author>
+      <name>Harsh Sharma</name>
+    </author>
+    <author>
+      <name>Hayate Iso</name>
+    </author>
+    <author>
+      <name>Hayley Ross</name>
+    </author>
+    <author>
+      <name>Herbert Hum</name>
+    </author>
+    <author>
+      <name>Herman Sahota</name>
+    </author>
+    <author>
+      <name>Hexin Wang</name>
+    </author>
+    <author>
+      <name>Himanshu Soni</name>
+    </author>
+    <author>
+      <name>Hiren Upadhyay</name>
+    </author>
+    <author>
+      <name>Huy Nguyen</name>
+    </author>
+    <author>
+      <name>Iain Cunningham</name>
+    </author>
+    <author>
+      <name>Ido Galil</name>
+    </author>
+    <author>
+      <name>Ido Shahaf</name>
+    </author>
+    <author>
+      <name>Igino Padovani</name>
+    </author>
+    <author>
+      <name>Igor Gitman</name>
+    </author>
+    <author>
+      <name>Igor Shovkun</name>
+    </author>
+    <author>
+      <name>Ikroop Dhillon</name>
+    </author>
+    <author>
+      <name>Ilya Loshchilov</name>
+    </author>
+    <author>
+      <name>Ingrid Kelly</name>
+    </author>
+    <author>
+      <name>Itamar Schen</name>
+    </author>
+    <author>
+      <name>Itay Levy</name>
+    </author>
+    <author>
+      <name>Ivan Moshkov</name>
+    </author>
+    <author>
+      <name>Izik Golan</name>
+    </author>
+    <author>
+      <name>Izzy Putterman</name>
+    </author>
+    <author>
+      <name>Jain Tu</name>
+    </author>
+    <author>
+      <name>Jan Baczek</name>
+    </author>
+    <author>
+      <name>Jan Kautz</name>
+    </author>
+    <author>
+      <name>Jane Polak Scowcroft</name>
+    </author>
+    <author>
+      <name>Janica Rosenberg</name>
+    </author>
+    <author>
+      <name>Jared Casper</name>
+    </author>
+    <author>
+      <name>Jarrod Pflum</name>
+    </author>
+    <author>
+      <name>Jason Grant</name>
+    </author>
+    <author>
+      <name>Jason Sewall</name>
+    </author>
+    <author>
+      <name>Jatin Mitra</name>
+    </author>
+    <author>
+      <name>Jeffrey Glick</name>
+    </author>
+    <author>
+      <name>Jenny Chen</name>
+    </author>
+    <author>
+      <name>Jesse Oliver</name>
+    </author>
+    <author>
+      <name>Jiacheng Xu</name>
+    </author>
+    <author>
+      <name>Jiafan Zhu</name>
+    </author>
+    <author>
+      <name>Jialin Song</name>
+    </author>
+    <author>
+      <name>Jian Zhang</name>
+    </author>
+    <author>
+      <name>Jiaqi Zeng</name>
+    </author>
+    <author>
+      <name>Jie Lou</name>
+    </author>
+    <author>
+      <name>Jill Milton</name>
+    </author>
+    <author>
+      <name>Jim Chow</name>
+    </author>
+    <author>
+      <name>Jimmy Zhang</name>
+    </author>
+    <author>
+      <name>Jinhang Choi</name>
+    </author>
+    <author>
+      <name>Jining Huang</name>
+    </author>
+    <author>
+      <name>Jocelyn Huang</name>
+    </author>
+    <author>
+      <name>Joel Caruso</name>
+    </author>
+    <author>
+      <name>Joey Conway</name>
+    </author>
+    <author>
+      <name>Joey Guman</name>
+    </author>
+    <author>
+      <name>Johan Jatko</name>
+    </author>
+    <author>
+      <name>John Kamalu</name>
+    </author>
+    <author>
+      <name>Johnny Greco</name>
+    </author>
+    <author>
+      <name>Jonathan Cohen</name>
+    </author>
+    <author>
+      <name>Jonathan Raiman</name>
+    </author>
+    <author>
+      <name>Joseph Jennings</name>
+    </author>
+    <author>
+      <name>Joyjit Daw</name>
+    </author>
+    <author>
+      <name>Juan Yu</name>
+    </author>
+    <author>
+      <name>Julio Tapia</name>
+    </author>
+    <author>
+      <name>Junkeun Yi</name>
+    </author>
+    <author>
+      <name>Jupinder Parmar</name>
+    </author>
+    <author>
+      <name>Jyothi Achar</name>
+    </author>
+    <author>
+      <name>Kari Briski</name>
+    </author>
+    <author>
+      <name>Kartik Mattoo</name>
+    </author>
+    <author>
+      <name>Katherine Cheung</name>
+    </author>
+    <author>
+      <name>Katherine Luna</name>
+    </author>
+    <author>
+      <name>Keith Wyss</name>
+    </author>
+    <author>
+      <name>Kevin Shih</name>
+    </author>
+    <author>
+      <name>Kezhi Kong</name>
+    </author>
+    <author>
+      <name>Khanh Nguyen</name>
+    </author>
+    <author>
+      <name>Khushi Bhardwaj</name>
+    </author>
+    <author>
+      <name>Kirill Buryak</name>
+    </author>
+    <author>
+      <name>Kirthi Shankar Sivamani</name>
+    </author>
+    <author>
+      <name>Konstantinos Krommydas</name>
+    </author>
+    <author>
+      <name>Kris Murphy</name>
+    </author>
+    <author>
+      <name>Krishna C. Puvvada</name>
+    </author>
+    <author>
+      <name>Krzysztof Pawelec</name>
+    </author>
+    <author>
+      <name>Kumar Anik</name>
+    </author>
+    <author>
+      <name>Laikh Tewari</name>
+    </author>
+    <author>
+      <name>Laya Sleiman</name>
+    </author>
+    <author>
+      <name>Leo Du</name>
+    </author>
+    <author>
+      <name>Leon Derczynski</name>
+    </author>
+    <author>
+      <name>Li Ding</name>
+    </author>
+    <author>
+      <name>Lilach Ilan</name>
+    </author>
+    <author>
+      <name>Lingjie Wu</name>
+    </author>
+    <author>
+      <name>Lizzie Wei</name>
+    </author>
+    <author>
+      <name>Luis Vega</name>
+    </author>
+    <author>
+      <name>Lun Su</name>
+    </author>
+    <author>
+      <name>Maarten Van Segbroeck</name>
+    </author>
+    <author>
+      <name>Maer Rodrigues de Melo</name>
+    </author>
+    <author>
+      <name>Magaret Zhang</name>
+    </author>
+    <author>
+      <name>Mahan Fathi</name>
+    </author>
+    <author>
+      <name>Makesh Narsimhan Sreedhar</name>
+    </author>
+    <author>
+      <name>Makesh Sreedhar</name>
+    </author>
+    <author>
+      <name>Makesh Tarun Chandran</name>
+    </author>
+    <author>
+      <name>Manuel Reyes Gomez</name>
+    </author>
+    <author>
+      <name>Maor Ashkenazi</name>
+    </author>
+    <author>
+      <name>Marc Cuevas</name>
+    </author>
+    <author>
+      <name>Marc Romeijn</name>
+    </author>
+    <author>
+      <name>Margaret Zhang</name>
+    </author>
+    <author>
+      <name>Mark Cai</name>
+    </author>
+    <author>
+      <name>Mark Gabel</name>
+    </author>
+    <author>
+      <name>Markus Kliegl</name>
+    </author>
+    <author>
+      <name>Martyna Patelka</name>
+    </author>
+    <author>
+      <name>Maryam Moosaei</name>
+    </author>
+    <author>
+      <name>Matthew Varacalli</name>
+    </author>
+    <author>
+      <name>Matvei Novikov</name>
+    </author>
+    <author>
+      <name>Mauricio Ferrato</name>
+    </author>
+    <author>
+      <name>Mehrzad Samadi</name>
+    </author>
+    <author>
+      <name>Melissa Corpuz</name>
+    </author>
+    <author>
+      <name>Meng Xin</name>
+    </author>
+    <author>
+      <name>Mengdi Wang</name>
+    </author>
+    <author>
+      <name>Mengru Wang</name>
+    </author>
+    <author>
+      <name>Meredith Price</name>
+    </author>
+    <author>
+      <name>Micah Schaffer</name>
+    </author>
+    <author>
+      <name>Michael Andersch</name>
+    </author>
+    <author>
+      <name>Michael Boone</name>
+    </author>
+    <author>
+      <name>Michael Evans</name>
+    </author>
+    <author>
+      <name>Michael Z Wang</name>
+    </author>
+    <author>
+      <name>Miguel Martinez</name>
+    </author>
+    <author>
+      <name>Mikail Khona</name>
+    </author>
+    <author>
+      <name>Mike Chrzanowski</name>
+    </author>
+    <author>
+      <name>Mike Hollinger</name>
+    </author>
+    <author>
+      <name>Mingyuan Ma</name>
+    </author>
+    <author>
+      <name>Minseok Lee</name>
+    </author>
+    <author>
+      <name>Mohammad Dabbah</name>
+    </author>
+    <author>
+      <name>Mohammad Shoeybi</name>
+    </author>
+    <author>
+      <name>Mostofa Patwary</name>
+    </author>
+    <author>
+      <name>Nabin Mulepati</name>
+    </author>
+    <author>
+      <name>Nader Khalil</name>
+    </author>
+    <author>
+      <name>Najeeb Nabwani</name>
+    </author>
+    <author>
+      <name>Nancy Agarwal</name>
+    </author>
+    <author>
+      <name>Nanthini Balasubramaniam</name>
+    </author>
+    <author>
+      <name>Narimane Hennouni</name>
+    </author>
+    <author>
+      <name>Narsi Kodukula</name>
+    </author>
+    <author>
+      <name>Natalie Hereth</name>
+    </author>
+    <author>
+      <name>Nathaniel Pinckney</name>
+    </author>
+    <author>
+      <name>Nave Assaf</name>
+    </author>
+    <author>
+      <name>Negar Habibi</name>
+    </author>
+    <author>
+      <name>Nestor Qin</name>
+    </author>
+    <author>
+      <name>Neta Zmora</name>
+    </author>
+    <author>
+      <name>Netanel Haber</name>
+    </author>
+    <author>
+      <name>Nick Reamaroon</name>
+    </author>
+    <author>
+      <name>Nickson Quak</name>
+    </author>
+    <author>
+      <name>Nidhi Bhatia</name>
+    </author>
+    <author>
+      <name>Nikhil Jukar</name>
+    </author>
+    <author>
+      <name>Nikki Pope</name>
+    </author>
+    <author>
+      <name>Nikolai Ludwig</name>
+    </author>
+    <author>
+      <name>Nima Tajbakhsh</name>
+    </author>
+    <author>
+      <name>Nir Ailon</name>
+    </author>
+    <author>
+      <name>Nirmal Juluru</name>
+    </author>
+    <author>
+      <name>Nirmalya De</name>
+    </author>
+    <author>
+      <name>Nowel Pitt</name>
+    </author>
+    <author>
+      <name>Oleg Rybakov</name>
+    </author>
+    <author>
+      <name>Oleksii Hrinchuk</name>
+    </author>
+    <author>
+      <name>Oleksii Kuchaiev</name>
+    </author>
+    <author>
+      <name>Olivier Delalleau</name>
+    </author>
+    <author>
+      <name>Oluwatobi Olabiyi</name>
+    </author>
+    <author>
+      <name>Omer Ullman Argov</name>
+    </author>
+    <author>
+      <name>Omri Almog</name>
+    </author>
+    <author>
+      <name>Omri Puny</name>
+    </author>
+    <author>
+      <name>Oren Tropp</name>
+    </author>
+    <author>
+      <name>Otavio Padovani</name>
+    </author>
+    <author>
+      <name>Ouye Xie</name>
+    </author>
+    <author>
+      <name>Parth Chadha</name>
+    </author>
+    <author>
+      <name>Pasha Shamis</name>
+    </author>
+    <author>
+      <name>Paul Gibbons</name>
+    </author>
+    <author>
+      <name>Pavlo Molchanov</name>
+    </author>
+    <author>
+      <name>Peter Belcak</name>
+    </author>
+    <author>
+      <name>Peter Jin</name>
+    </author>
+    <author>
+      <name>Pinky Xu</name>
+    </author>
+    <author>
+      <name>Piotr Januszewski</name>
+    </author>
+    <author>
+      <name>Pooya Jannaty</name>
+    </author>
+    <author>
+      <name>Prachi Shevate</name>
+    </author>
+    <author>
+      <name>Pradeep Thalasta</name>
+    </author>
+    <author>
+      <name>Pranav Prashant Thombre</name>
+    </author>
+    <author>
+      <name>Prasoon Varshney</name>
+    </author>
+    <author>
+      <name>Prerana Gambhir</name>
+    </author>
+    <author>
+      <name>Pritam Gundecha</name>
+    </author>
+    <author>
+      <name>Przemek Tredak</name>
+    </author>
+    <author>
+      <name>Qing Miao</name>
+    </author>
+    <author>
+      <name>Qiyu Wan</name>
+    </author>
+    <author>
+      <name>Quan Tran Minh</name>
+    </author>
+    <author>
+      <name>Rabeeh Karimi Mahabadi</name>
+    </author>
+    <author>
+      <name>Rachel Oberman</name>
+    </author>
+    <author>
+      <name>Rachit Garg</name>
+    </author>
+    <author>
+      <name>Rahul Kandu</name>
+    </author>
+    <author>
+      <name>Raina Zhong</name>
+    </author>
+    <author>
+      <name>Ran El-Yaniv</name>
+    </author>
+    <author>
+      <name>Ran Zilberstein</name>
+    </author>
+    <author>
+      <name>Rasoul Shafipour</name>
+    </author>
+    <author>
+      <name>Renee Yao</name>
+    </author>
+    <author>
+      <name>Renjie Pi</name>
+    </author>
+    <author>
+      <name>Richard Mazzarese</name>
+    </author>
+    <author>
+      <name>Richard Wang</name>
+    </author>
+    <author>
+      <name>Rick Izzo</name>
+    </author>
+    <author>
+      <name>Ridhima Singla</name>
+    </author>
+    <author>
+      <name>Rima Shahbazyan</name>
+    </author>
+    <author>
+      <name>Rishabh Garg</name>
+    </author>
+    <author>
+      <name>Ritika Borkar</name>
+    </author>
+    <author>
+      <name>Ritu Gala</name>
+    </author>
+    <author>
+      <name>Riyad Islam</name>
+    </author>
+    <author>
+      <name>Robert Clark</name>
+    </author>
+    <author>
+      <name>Robert Hesse</name>
+    </author>
+    <author>
+      <name>Roger Waleffe</name>
+    </author>
+    <author>
+      <name>Rohit Varma Kalidindi</name>
+    </author>
+    <author>
+      <name>Rohit Watve</name>
+    </author>
+    <author>
+      <name>Roi Koren</name>
+    </author>
+    <author>
+      <name>Ron Fan</name>
+    </author>
+    <author>
+      <name>Ruchika Kharwar</name>
+    </author>
+    <author>
+      <name>Ruisi Cai</name>
+    </author>
+    <author>
+      <name>Ruoxi Zhang</name>
+    </author>
+    <author>
+      <name>Russell J. Hewett</name>
+    </author>
+    <author>
+      <name>Ryan Prenger</name>
+    </author>
+    <author>
+      <name>Ryan Timbrook</name>
+    </author>
+    <author>
+      <name>Ryota Egashira</name>
+    </author>
+    <author>
+      <name>Sadegh Mahdavi</name>
+    </author>
+    <author>
+      <name>Sagar Singh Ashutosh Joshi</name>
+    </author>
+    <author>
+      <name>Sahil Modi</name>
+    </author>
+    <author>
+      <name>Samuel Kriman</name>
+    </author>
+    <author>
+      <name>Sandeep Pombra</name>
+    </author>
+    <author>
+      <name>Sanjay Kariyappa</name>
+    </author>
+    <author>
+      <name>Sanjeev Satheesh</name>
+    </author>
+    <author>
+      <name>Santiago Pombo</name>
+    </author>
+    <author>
+      <name>Saori Kaji</name>
+    </author>
+    <author>
+      <name>Satish Pasumarthi</name>
+    </author>
+    <author>
+      <name>Saurav Mishra</name>
+    </author>
+    <author>
+      <name>Saurav Muralidharan</name>
+    </author>
+    <author>
+      <name>Scott Hara</name>
+    </author>
+    <author>
+      <name>Sean Narenthiran</name>
+    </author>
+    <author>
+      <name>Sebastian Rogawski</name>
+    </author>
+    <author>
+      <name>Seonjin Na</name>
+    </author>
+    <author>
+      <name>Seonmyeong Bak</name>
+    </author>
+    <author>
+      <name>Sepehr Sameni</name>
+    </author>
+    <author>
+      <name>Seth Poulos</name>
+    </author>
+    <author>
+      <name>Shahar Mor</name>
+    </author>
+    <author>
+      <name>Shantanu Acharya</name>
+    </author>
+    <author>
+      <name>Shaona Ghosh Adam Lord</name>
+    </author>
+    <author>
+      <name>Sharath Turuvekere Sreenivas</name>
+    </author>
+    <author>
+      <name>Shaun Kotek</name>
+    </author>
+    <author>
+      <name>Shaya Gharghabi</name>
+    </author>
+    <author>
+      <name>Shelby Thomas</name>
+    </author>
+    <author>
+      <name>Sheng-Chieh Lin</name>
+    </author>
+    <author>
+      <name>Shibani Likhite</name>
+    </author>
+    <author>
+      <name>Shiqing Fan</name>
+    </author>
+    <author>
+      <name>Shiyang Chen</name>
+    </author>
+    <author>
+      <name>Shreya Gopal</name>
+    </author>
+    <author>
+      <name>Shrimai Prabhumoye</name>
+    </author>
+    <author>
+      <name>Shubham Pachori</name>
+    </author>
+    <author>
+      <name>Shubham Toshniwal</name>
+    </author>
+    <author>
+      <name>Shuo Zhang</name>
+    </author>
+    <author>
+      <name>Shuoyang Ding</name>
+    </author>
+    <author>
+      <name>Shyam Renjith</name>
+    </author>
+    <author>
+      <name>Shyamala Prayaga</name>
+    </author>
+    <author>
+      <name>Siddhartha Jain</name>
+    </author>
+    <author>
+      <name>Simeng Sun</name>
+    </author>
+    <author>
+      <name>Sirisha Rella</name>
+    </author>
+    <author>
+      <name>Sirshak Das</name>
+    </author>
+    <author>
+      <name>Smita Ithape</name>
+    </author>
+    <author>
+      <name>Sneha Harishchandra S</name>
+    </author>
+    <author>
+      <name>Somshubra Majumdar</name>
+    </author>
+    <author>
+      <name>Soumye Singhal</name>
+    </author>
+    <author>
+      <name>Sri Harsha Singudasu</name>
+    </author>
+    <author>
+      <name>Sriharsha Niverty</name>
+    </author>
+    <author>
+      <name>Stas Sergienko</name>
+    </author>
+    <author>
+      <name>Stefana Gloginic</name>
+    </author>
+    <author>
+      <name>Stefania Alborghetti</name>
+    </author>
+    <author>
+      <name>Stephen Ge</name>
+    </author>
+    <author>
+      <name>Stephen McCullough</name>
+    </author>
+    <author>
+      <name>Sugam Dipak Devare</name>
+    </author>
+    <author>
+      <name>Suguna Varshini Velury</name>
+    </author>
+    <author>
+      <name>Sukrit Rao</name>
+    </author>
+    <author>
+      <name>Sumeet Kumar Barua</name>
+    </author>
+    <author>
+      <name>Sunny Gai</name>
+    </author>
+    <author>
+      <name>Suseella Panguluri</name>
+    </author>
+    <author>
+      <name>Sushil Koundinyan</name>
+    </author>
+    <author>
+      <name>Swathi Patnam</name>
+    </author>
+    <author>
+      <name>Sweta Priyadarshi</name>
+    </author>
+    <author>
+      <name>Swetha Bhendigeri</name>
+    </author>
+    <author>
+      <name>Syeda Nahida Akter</name>
+    </author>
+    <author>
+      <name>Sylendran Arunagiri</name>
+    </author>
+    <author>
+      <name>Tailling Yuan</name>
+    </author>
+    <author>
+      <name>Talor Abramovich</name>
+    </author>
+    <author>
+      <name>Tan Bui</name>
+    </author>
+    <author>
+      <name>Tan Yu</name>
+    </author>
+    <author>
+      <name>Terry Kong</name>
+    </author>
+    <author>
+      <name>Thanh Do</name>
+    </author>
+    <author>
+      <name>Thomas Gburek</name>
+    </author>
+    <author>
+      <name>Thorgane Marques</name>
+    </author>
+    <author>
+      <name>Tiffany Moore</name>
+    </author>
+    <author>
+      <name>Tijmen Blankevoort</name>
+    </author>
+    <author>
+      <name>Tim Moon</name>
+    </author>
+    <author>
+      <name>Timothy Ma</name>
+    </author>
+    <author>
+      <name>Tiyasa Mitra</name>
+    </author>
+    <author>
+      <name>Tomasz Grzegorzek</name>
+    </author>
+    <author>
+      <name>Tomer Asida</name>
+    </author>
+    <author>
+      <name>Tomer Bar Natan</name>
+    </author>
+    <author>
+      <name>Tomer Keren</name>
+    </author>
+    <author>
+      <name>Tomer Ronen</name>
+    </author>
+    <author>
+      <name>Traian Rebedea</name>
+    </author>
+    <author>
+      <name>Trenton Starkey</name>
+    </author>
+    <author>
+      <name>Tugrul Konuk</name>
+    </author>
+    <author>
+      <name>Twinkle Vashishth</name>
+    </author>
+    <author>
+      <name>Tyler Condensa</name>
+    </author>
+    <author>
+      <name>Udi Karpas</name>
+    </author>
+    <author>
+      <name>Ushnish De</name>
+    </author>
+    <author>
+      <name>Vahid Noorozi</name>
+    </author>
+    <author>
+      <name>Vahid Noroozi</name>
+    </author>
+    <author>
+      <name>Vanshil Atul Shah</name>
+    </author>
+    <author>
+      <name>Veena Vaidyanathan</name>
+    </author>
+    <author>
+      <name>Venkat Srinivasan</name>
+    </author>
+    <author>
+      <name>Venmugil Elango</name>
+    </author>
+    <author>
+      <name>Victor Cui</name>
+    </author>
+    <author>
+      <name>Vijay Korthikanti</name>
+    </author>
+    <author>
+      <name>Vikas Mehta</name>
+    </author>
+    <author>
+      <name>Virginia Adams</name>
+    </author>
+    <author>
+      <name>Virginia Wu</name>
+    </author>
+    <author>
+      <name>Vitaly Kurin</name>
+    </author>
+    <author>
+      <name>Vitaly Lavrukhin</name>
+    </author>
+    <author>
+      <name>Vladimir Anisimov</name>
+    </author>
+    <author>
+      <name>Wan Seo</name>
+    </author>
+    <author>
+      <name>Wanli Jiang</name>
+    </author>
+    <author>
+      <name>Wasi Uddin Ahmad</name>
+    </author>
+    <author>
+      <name>Wei Du</name>
+    </author>
+    <author>
+      <name>Wei Ping</name>
+    </author>
+    <author>
+      <name>Wei-Ming Chen</name>
+    </author>
+    <author>
+      <name>Wendy Quan</name>
+    </author>
+    <author>
+      <name>Wenliang Dai</name>
+    </author>
+    <author>
+      <name>Wenwen Gao</name>
+    </author>
+    <author>
+      <name>Will Jennings</name>
+    </author>
+    <author>
+      <name>William Zhang</name>
+    </author>
+    <author>
+      <name>Xiaowei Ren</name>
+    </author>
+    <author>
+      <name>Xiaowen Xin</name>
+    </author>
+    <author>
+      <name>Xin Li</name>
+    </author>
+    <author>
+      <name>Yang Yu</name>
+    </author>
+    <author>
+      <name>Yangyi Chen</name>
+    </author>
+    <author>
+      <name>Yaniv Galron</name>
+    </author>
+    <author>
+      <name>Yashaswi Karnati</name>
+    </author>
+    <author>
+      <name>Yejin Choi</name>
+    </author>
+    <author>
+      <name>Yev Meyer</name>
+    </author>
+    <author>
+      <name>Yi-Fu Wu</name>
+    </author>
+    <author>
+      <name>Yian Zhang</name>
+    </author>
+    <author>
+      <name>Ying Lin</name>
+    </author>
+    <author>
+      <name>Yonatan Geifman</name>
+    </author>
+    <author>
+      <name>Yonggan Fu</name>
+    </author>
+    <author>
+      <name>Yoshi Suhara</name>
+    </author>
+    <author>
+      <name>Youngeun Kwon</name>
+    </author>
+    <author>
+      <name>Yuan Zhang</name>
+    </author>
+    <author>
+      <name>Yuki Huang</name>
+    </author>
+    <author>
+      <name>Zach Moshe</name>
+    </author>
+    <author>
+      <name>Zhilin Wang</name>
+    </author>
+    <author>
+      <name>Zhiyu Cheng</name>
+    </author>
+    <author>
+      <name>Zhongbo Zhu</name>
+    </author>
+    <author>
+      <name>Zhuolin Yang</name>
+    </author>
+    <author>
+      <name>Zihan Liu</name>
+    </author>
+    <author>
+      <name>Zijia Chen</name>
+    </author>
+    <author>
+      <name>Zijie Yan</name>
+    </author>
+    <author>
+      <name>Zuhair Ahmed</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.12247v1</id>
+    <title>SpecBound: Adaptive Bounded Self-Speculation with Layer-wise Confidence Calibration</title>
+    <updated>2026-04-14T03:47:04Z</updated>
+    <link href="https://arxiv.org/abs/2604.12247v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.12247v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Speculative decoding has emerged as a promising approach to accelerate autoregressive inference in large language models (LLMs). Self-draft methods, which leverage the base LLM itself for speculation, avoid the overhead of auxiliary draft models but face limitations: shallow layers often produce overconfident yet incorrect token predictions, and the presence of difficult tokens in a draft sequence forces redundant computation through deeper layers, undermining both draft acceptance and overall speedup. To address these issues, we propose a novel self-draft framework that suppresses spurious confidence via layer-wise temperature annealing in early-exit decision and adaptively bounds speculation length based on token-wise decoding difficulty. By reprocessing the hidden states of draft tokens in a unified parallel pass through deep layers, our method maintains exact output equivalence with the original model while maximizing computational efficiency. It requires no modifications to the base LLM parameters and achieves up to 2.33x wall-time speedup over standard autoregressive decoding across diverse long-form generation tasks and multiple model architectures.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-14T03:47:04Z</published>
+    <arxiv:comment>ACL 2026 Findings</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zhuofan Wen</name>
+    </author>
+    <author>
+      <name>Yang Feng</name>
+    </author>
+  </entry>
+</feed>
