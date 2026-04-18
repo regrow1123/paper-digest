@@ -5,6 +5,7 @@ import logging
 import time
 from pathlib import Path
 
+import pymupdf
 import requests
 
 log = logging.getLogger(__name__)
@@ -55,21 +56,14 @@ def archive_pdf(
 
 
 def extract_text(pdf_path: Path, max_chars: int) -> str:
+    """Extract text from a PDF using PyMuPDF. Returns empty string on failure."""
     pdf_path = Path(pdf_path)
-    text = ""
     try:
-        from pdfminer.high_level import extract_text as pm_extract
-        text = pm_extract(str(pdf_path)) or ""
+        with pymupdf.open(str(pdf_path)) as doc:
+            text = "\n".join(page.get_text() for page in doc)
     except Exception as exc:
-        log.warning("pdfminer failed on %s: %s; trying pypdf", pdf_path.name, exc)
-    if not text.strip():
-        try:
-            from pypdf import PdfReader
-            reader = PdfReader(str(pdf_path))
-            text = "\n".join((p.extract_text() or "") for p in reader.pages)
-        except Exception as exc:
-            log.warning("pypdf failed on %s: %s", pdf_path.name, exc)
-            return ""
+        log.warning("pymupdf failed on %s: %s", pdf_path.name, exc)
+        return ""
     text = text.strip()
     if len(text) > max_chars:
         text = text[:max_chars] + "\n...(truncated)"

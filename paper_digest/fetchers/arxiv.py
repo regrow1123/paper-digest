@@ -88,11 +88,30 @@ def _parse_feed(xml: str) -> list[ArxivPaper]:
     return papers
 
 
-def _get(url: str, user_agent: str, interval_sec: float) -> str:
-    resp = requests.get(url, headers={"User-Agent": user_agent}, timeout=30)
-    resp.raise_for_status()
-    time.sleep(interval_sec)
-    return resp.text
+def _get(url: str, user_agent: str, interval_sec: float, timeout: int = 120) -> str:
+    last_exc: Exception | None = None
+    for attempt in range(4):
+        try:
+            resp = requests.get(url, headers={"User-Agent": user_agent}, timeout=timeout)
+            if resp.status_code == 429:
+                raise requests.exceptions.HTTPError(
+                    f"429 rate limited", response=resp,
+                )
+            resp.raise_for_status()
+            time.sleep(interval_sec)
+            return resp.text
+        except (
+            requests.exceptions.ReadTimeout,
+            requests.exceptions.ConnectionError,
+            requests.exceptions.HTTPError,
+        ) as exc:
+            last_exc = exc
+            # Longer baseline for rate limits; arxiv typically clears in 1–3 min.
+            base = 30.0 if "429" in str(exc) else interval_sec
+            backoff = base * (2 ** attempt)
+            log.warning("arxiv request failed (attempt %d): %s; sleeping %.1fs", attempt + 1, exc, backoff)
+            time.sleep(backoff)
+    raise RuntimeError(f"arxiv request failed after 4 attempts: {last_exc}")
 
 
 def _build_search_query(categories: list[str], keywords: list[str]) -> str:
@@ -127,6 +146,49 @@ def fetch_recent(
     # post-filter by published date
     cutoff = since.astimezone(timezone.utc).date().isoformat()
     return [p for p in papers if p.published >= cutoff]
+
+
+def fetch_range(
+    categories: list[str],
+    keywords: list[str],
+    since: datetime,
+    until: datetime,
+    user_agent: str,
+    max_total: int = 2000,
+    per_request: int = 100,
+    interval_sec: float = 3.5,
+) -> list[ArxivPaper]:
+    """Paginated search within a submittedDate range. Used for bulk seeding."""
+    since_str = since.astimezone(timezone.utc).strftime("%Y%m%d0000")
+    until_str = until.astimezone(timezone.utc).strftime("%Y%m%d2359")
+    base_query = _build_search_query(categories, keywords)
+    query = f"{base_query} AND submittedDate:[{since_str} TO {until_str}]"
+    collected: dict[str, ArxivPaper] = {}
+    start = 0
+    while len(collected) < max_total:
+        params = {
+            "search_query": query,
+            "sortBy": "submittedDate",
+            "sortOrder": "descending",
+            "max_results": str(min(per_request, max_total - len(collected))),
+            "start": str(start),
+        }
+        url = BASE_URL + "?" + "&".join(f"{k}={requests.utils.quote(v)}" for k, v in params.items())
+        log.info("arxiv fetch_range: start=%d (collected %d)", start, len(collected))
+        xml = _get(url, user_agent, interval_sec)
+        batch = _parse_feed(xml)
+        if not batch:
+            break
+        added_this_batch = 0
+        for p in batch:
+            if p.arxiv_id not in collected:
+                collected[p.arxiv_id] = p
+                added_this_batch += 1
+        # Stop if arxiv returned a partial page or no new ids
+        if len(batch) < int(params["max_results"]) or added_this_batch == 0:
+            break
+        start += per_request
+    return list(collected.values())
 
 
 def fetch_by_ids(

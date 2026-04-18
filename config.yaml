@@ -48,8 +48,9 @@ claude:
   cli_path: /home/sund4y/.local/bin/claude
   allowed_tools: "Read,Write,Glob"
   permission_mode: dontAsk
-  scoring_timeout_sec: 600
-  detail_timeout_sec: 600
+  scoring_timeout_sec: 1800
+  detail_timeout_sec: 900
+  scoring_model: sonnet      # cheaper/faster for bulk scoring; detail still uses default
   max_budget_usd: null
 
 pdf:
